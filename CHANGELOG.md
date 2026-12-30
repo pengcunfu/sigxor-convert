@@ -4,6 +4,15 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [未发布]
+
+### Changed
+- 产品英文标识按 `BRAND-01`、`BRAND-07` 由 `SigConvert` 改为 `SigxorConvert`（工程、解决方案、命名空间、程序集、exe、安装目录、开始菜单目录、注册表卸载项与自启值、单实例名、仓库地址同步）；环境变量前缀改为 `SIGXORCONVERT_*`（`SIGXORCONVERT_UPDATE_MANIFEST`）；中文显示名保持「燧岚格式转换」
+- 数据目录改为 `文档\FNSoftware\SigxorConvert\`；首次启动新目录没有设置时只读导入改名前的 `文档\FNSoftware\SigConvert\settings.json`（旧目录不修改、不删除，导入幂等，失败不阻塞启动）
+- 开始菜单目录统一为无空格的 `SigxorConvert`，目录内只创建「燧岚格式转换」与「Sigxor Convert」两个启动快捷方式，中英文搜索都能命中；不创建卸载快捷方式，卸载改走 Windows「设置 > 应用」
+- 桌面快捷方式改为可选组件且默认不勾选；安装与卸载按 `BRAND-08` 清理旧显示名「燧岚格式转换」开始菜单目录与快捷方式、旧标识 `SigConvert` 的开始菜单目录、快捷方式、桌面快捷方式、旧安装目录、自启值与卸载注册表键
+- 中文显示名按 `BRAND-03` 由「燧岚格式转换」改为「燧岚转换」（窗口标题、对话框、WebView2 页面、安装程序、卸载项、快捷方式、NOTICE 与文档同步）；开始菜单目录 `SigxorConvert` 内按 `BRAND-05` 只创建「燧岚转换.lnk」一个启动快捷方式，移除英文别名 `Sigxor Convert.lnk`；安装与卸载按 `BRAND-08` 清理旧显示名「燧岚格式转换」与旧英文别名 `Sigxor Convert` 的开始菜单目录、快捷方式、卸载快捷方式与桌面快捷方式
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

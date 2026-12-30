@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SigxorConvert/SigxorConvert.csproj" />
+  <Project Path="SigxorConvert.Tests/SigxorConvert.Tests.csproj" />
+</Solution>

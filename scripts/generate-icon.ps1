@@ -1,13 +1,13 @@
-# 生成 SigConvert 应用图标：渲染多尺寸 PNG、ICO 与 256px 预览图。
+# 生成 SigxorConvert 应用图标：渲染多尺寸 PNG、ICO 与 256px 预览图。
 # 用法: powershell -ExecutionPolicy Bypass -File scripts/generate-icon.ps1
 Add-Type -AssemblyName PresentationCore
 Add-Type -AssemblyName WindowsBase
 
 $root = Split-Path -Parent $PSScriptRoot
-$designDir = Join-Path $root 'design\sigconvert-icon'
+$designDir = Join-Path $root 'design\sigxor-convert-icon'
 $pngDir = Join-Path $designDir 'png'
-$resDir = Join-Path $root 'SigConvert\Resources'
-$webDir = Join-Path $root 'SigConvert\webassets'
+$resDir = Join-Path $root 'SigxorConvert\Resources'
+$webDir = Join-Path $root 'SigxorConvert\webassets'
 New-Item -ItemType Directory -Force -Path $pngDir, $resDir, $webDir | Out-Null
 
 function New-Brush([string]$hex) {
@@ -71,7 +71,7 @@ $sizes = @(16, 24, 32, 48, 64, 128, 256)
 $frames = @()
 foreach ($size in $sizes) {
     $bytes = New-IconPng $size
-    [System.IO.File]::WriteAllBytes((Join-Path $pngDir "sigconvert-$size.png"), $bytes)
+    [System.IO.File]::WriteAllBytes((Join-Path $pngDir "sigxor-convert-$size.png"), $bytes)
     $frames += ,@($size, $bytes)
 }
 
@@ -102,7 +102,7 @@ $bw.Flush()
 $icoBytes = $ms.ToArray()
 [System.IO.File]::WriteAllBytes((Join-Path $resDir 'icon.ico'), $icoBytes)
 [System.IO.File]::WriteAllBytes((Join-Path $webDir 'icon.ico'), $icoBytes)
-[System.IO.File]::WriteAllBytes((Join-Path $designDir 'sigconvert-icon.ico'), $icoBytes)
+[System.IO.File]::WriteAllBytes((Join-Path $designDir 'sigxor-convert-icon.ico'), $icoBytes)
 $icon256 = ($frames | Where-Object { [int]$_[0] -eq 256 } | Select-Object -First 1)[1]
 [System.IO.File]::WriteAllBytes((Join-Path $designDir 'preview.png'), [byte[]]$icon256)
 $bw.Dispose(); $ms.Dispose()

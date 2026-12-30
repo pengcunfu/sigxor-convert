@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="SigConvert/SigConvert.csproj" />
-  <Project Path="SigConvert.Tests/SigConvert.Tests.csproj" />
-</Solution>
